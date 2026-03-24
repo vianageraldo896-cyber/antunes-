@@ -1,0 +1,288 @@
+/* ─── RPG Map Forge · Global Styles ─────────────────────────────────────────── */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #0a0b0f;
+    color: #e8eaf0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0f1117;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #252a3a;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #353d58;
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    outline: 2px solid #7c6ff7;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Remove default input styles */
+  input, textarea, select {
+    color: #e8eaf0;
+    background: transparent;
+  }
+
+  input[type="range"] {
+    accent-color: #7c6ff7;
+  }
+
+  input[type="color"] {
+    cursor: pointer;
+    padding: 0;
+    border: none;
+    background: none;
+  }
+}
+
+@layer components {
+  /* ── Sidebar Label ── */
+  .sidebar-label {
+    @apply text-xs font-medium text-text-secondary uppercase tracking-widest mb-2 block;
+  }
+
+  /* ── Card surface ── */
+  .card {
+    @apply bg-bg-card rounded-xl border border-border-subtle p-4 shadow-card;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .card:hover {
+    @apply border-border-default shadow-card-hover;
+  }
+
+  /* ── Select element ── */
+  .select-field {
+    @apply w-full bg-bg-elevated border border-border-subtle rounded-lg px-3 py-2 text-sm
+           text-text-primary appearance-none cursor-pointer
+           focus:border-accent-purple focus:outline-none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%238b91a8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 32px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .select-field:hover {
+    @apply border-border-accent bg-bg-hover;
+  }
+
+  /* ── Text input ── */
+  .text-field {
+    @apply w-full bg-bg-elevated border border-border-subtle rounded-lg px-3 py-2 text-sm
+           text-text-primary placeholder-text-muted resize-none
+           focus:border-accent-purple focus:outline-none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .text-field:hover {
+    @apply border-border-accent;
+  }
+
+  /* ── Button variants ── */
+  .btn-primary {
+    @apply relative flex items-center justify-center gap-2 px-5 py-3 rounded-xl
+           text-sm font-semibold tracking-wide text-white
+           bg-gradient-to-r from-accent-purple-dim to-accent-purple
+           shadow-glow-sm cursor-pointer select-none overflow-hidden;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.08), transparent);
+    pointer-events: none;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    transform: scale(1.02);
+    @apply shadow-glow-purple;
+    filter: brightness(1.1);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+    filter: brightness(0.95);
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 px-4 py-2 rounded-lg
+           text-sm font-medium text-text-secondary border border-border-default
+           bg-bg-elevated cursor-pointer select-none;
+    transition: background-color 0.15s ease, border-color 0.15s ease,
+                color 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-bg-hover border-border-accent text-text-primary;
+    transform: scale(1.01);
+  }
+
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-icon {
+    @apply flex items-center justify-center w-9 h-9 rounded-lg
+           text-text-secondary border border-border-subtle bg-bg-elevated
+           cursor-pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-icon:hover {
+    @apply bg-bg-hover border-border-accent text-text-primary;
+  }
+
+  /* ── Toggle / Switch ── */
+  .toggle-track {
+    @apply relative inline-block w-10 h-5 rounded-full cursor-pointer;
+    background: #1e2233;
+    transition: background 0.2s ease;
+  }
+
+  .toggle-track.on {
+    background: #5d56d4;
+  }
+
+  .toggle-thumb {
+    @apply absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+
+  .toggle-track.on .toggle-thumb {
+    transform: translateX(20px);
+  }
+
+  /* ── Checkbox ── */
+  .checkbox-wrap {
+    @apply flex items-center gap-2.5 cursor-pointer select-none;
+  }
+
+  .checkbox-box {
+    @apply flex items-center justify-center w-4 h-4 rounded border border-border-default;
+    background: #1a1d28;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .checkbox-box.checked {
+    @apply border-accent-purple;
+    background: #7c6ff740;
+  }
+
+  .checkbox-label {
+    @apply text-xs text-text-secondary;
+    transition: color 0.15s ease;
+  }
+
+  .checkbox-wrap:hover .checkbox-label {
+    @apply text-text-primary;
+  }
+
+  /* ── Shimmer skeleton ── */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      #13161e 25%,
+      #1a1d28 50%,
+      #13161e 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s infinite linear;
+  }
+
+  /* ── Preset card ── */
+  .preset-card {
+    @apply flex flex-col gap-1.5 p-3 rounded-xl border border-border-subtle bg-bg-elevated
+           cursor-pointer text-left;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .preset-card:hover {
+    @apply border-accent-purple-dim bg-bg-hover;
+    transform: translateY(-1px);
+  }
+
+  .preset-card:active {
+    transform: translateY(0);
+  }
+
+  /* ── Status badge ── */
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+
+  .status-dot.online { background: #22c55e; box-shadow: 0 0 6px #22c55e60; }
+  .status-dot.loading { background: #eab308; box-shadow: 0 0 6px #eab30860; }
+  .status-dot.error { background: #ef4444; box-shadow: 0 0 6px #ef444460; }
+}
+
+/* ── Range slider ── */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: #1e2233;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #7c6ff7;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(124, 111, 247, 0.5);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
